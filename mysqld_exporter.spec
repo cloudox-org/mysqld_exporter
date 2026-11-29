@@ -3,9 +3,9 @@
 %global group prometheus
 
 Name: mysqld_exporter
-Version: 0.20.0
+Version: 0.21.0
 Release: 1%{?dist}
-Summary: Prometheus exporter for MySQL server metrics.
+Summary: Prometheus exporter for MySQL server metrics
 License: ASL 2.0
 URL:     https://github.com/prometheus/mysqld_exporter
 
@@ -55,7 +55,22 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Fri Sep 04 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.0
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 0.21.0-1
+- Update to 0.21.0
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- [CHANGE] BREAKING: Selected mysql_global_status_* and mysql_slave_status_* metrics
+  now expose Counter or Gauge types instead of Untyped #1099
+- [FEATURE] Add the optional info_schema.innodb_trx collector for active transaction
+  counts and oldest transaction age by state #1087
+- [FEATURE] Add the optional info_schema.schema_size collector, exporting data and
+  index size per schema #1091
+- [ENHANCEMENT] Type selected global and replica status metrics as counters or gauges #1099
+- [BUGFIX] Allow literal dollar signs in configuration-file passwords by escaping
+  them as $$ #1005
+- [BUGFIX] Preserve HTTP/2 negotiation across web TLS configuration reloads #1089
+- [BUGFIX] Parse the binary log file number after the final dot when the basename
+  contains dots #1095
+* Fri Sep 04 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.0-1
 - Update to 0.20.0
-* Tue Mar 31 2026 Ivan Garcia <igarcia@cloudox.org> - 0.19.0
+* Tue Mar 31 2026 Ivan Garcia <igarcia@cloudox.org> - 0.19.0-1
 - Initial packaging for the 0.19.0 branch
